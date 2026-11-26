@@ -1,181 +1,280 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Find Jobs - JobPilot</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
 </head>
+
 <body>
 
-<!-- NAVBAR -->
-<header class="navbar">
-    <div class="nav-container">
-        <a href="index.html" class="logo">
-            <span class="logo-icon">J</span>
-            <span>JobPilot</span>
-        </a>
-        <nav class="nav-links" aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="jobs.html" class="active" aria-current="page">Find Jobs</a>
-            <a href="jobs.html?saved=1">
-                Saved Jobs
-                <span class="nav-badge" id="navSavedBadge">0</span>
-            </a>
-        </nav>
-        <a href="jobs.html" class="nav-cta">
-            Browse Jobs →
-        </a>
-    </div>
-</header>
-
-<main>
-<!-- JOB SEARCH HEADER -->
-<section class="jobs-header">
-    <div class="jobs-header-container">
-        <h1>Find your next opportunity</h1>
-        <p>Search through curated roles and filter by work mode, skill, and experience.</p>
-
-        <form class="jobs-search" id="jobSearch">
-            <input
-                type="text"
-                id="keyword"
-                aria-label="Job title, skill or company"
-                placeholder="Job title, skill or company"
-            >
-            <input
-                type="text"
-                id="location"
-                aria-label="Location or workplace"
-                placeholder="City or Remote"
-            >
-            <button type="submit" class="search-btn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <span>Search</span>
-            </button>
-        </form>
-    </div>
-</section>
-
-<!-- MAIN JOB AREA -->
-<div class="jobs-page">
-    <div class="jobs-layout">
-        <!-- FILTER SIDEBAR -->
-        <aside class="filter-sidebar">
-            <div class="filter-header">
-                <h3>Filters</h3>
-                <button id="clearFilters" type="button">Reset</button>
-            </div>
-
-            <div class="filter-group">
-                <label>Job Type</label>
-                <label class="checkbox">
-                    <input type="checkbox" value="Full-time" class="job-type-filter">
-                    <span>Full-time</span>
-                </label>
-                <label class="checkbox">
-                    <input type="checkbox" value="Part-time" class="job-type-filter">
-                    <span>Part-time</span>
-                </label>
-                <label class="checkbox">
-                    <input type="checkbox" value="Internship" class="job-type-filter">
-                    <span>Internship</span>
-                </label>
-                <label class="checkbox">
-                    <input type="checkbox" value="Contract" class="job-type-filter">
-                    <span>Contract</span>
-                </label>
-            </div>
-
-            <div class="filter-group">
-                <label>Workplace</label>
-                <label class="checkbox">
-                    <input type="checkbox" value="Remote" class="location-filter">
-                    <span>Remote</span>
-                </label>
-                <label class="checkbox">
-                    <input type="checkbox" value="Hybrid" class="location-filter">
-                    <span>Hybrid</span>
-                </label>
-                <label class="checkbox">
-                    <input type="checkbox" value="On-site" class="location-filter">
-                    <span>On-site</span>
-                </label>
-            </div>
-
-            <div class="filter-group">
-                <label for="experienceFilter">Experience</label>
-                <select id="experienceFilter" aria-label="Experience">
-                    <option value="">Any experience</option>
-                    <option value="Fresher">Fresher</option>
-                    <option value="0-2 years">0-2 years</option>
-                    <option value="2-4 years">2-4 years</option>
-                    <option value="4+ years">4+ years</option>
-                </select>
-            </div>
-        </aside>
-
-        <!-- JOB RESULTS -->
-        <section class="results-section">
-            <div class="results-header">
-                <div>
-                    <h2>Open Positions</h2>
-                    <p><span id="resultCount">0 jobs</span> matching your criteria</p>
-                </div>
-                <select id="sortJobs" aria-label="Sort jobs">
-                    <option value="latest">Sort by: Latest</option>
-                    <option value="salary">Sort by: Highest Salary</option>
-                </select>
-            </div>
-
-            <div id="jobContainer" class="results-list">
-                <!-- Jobs rendered dynamically by JS -->
-            </div>
-
-            <div id="noJobs" role="status" class="no-jobs" hidden>
-                <div class="no-jobs-icon">
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-                </div>
-                <h3>No jobs found</h3>
-                <p>Try adjusting your search query or clearing your filter criteria to see more listings.</p>
-            </div>
-        </section>
-    </div>
-</div>
-</main>
-
-<!-- FOOTER -->
-<footer class="footer">
-    <div class="footer-top">
-        <div class="footer-brand">
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+        <div class="nav-container">
             <a href="index.html" class="logo">
                 <span class="logo-icon">J</span>
                 <span>JobPilot</span>
             </a>
-            <p>Connecting ambitious talent with high-impact careers and verified companies.</p>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="jobs.html" class="active" aria-current="page">Find Jobs</a>
+                <a href="jobs.html?saved=1">
+                    Saved Jobs
+                    <span class="nav-badge" id="navSavedBadge">0</span>
+                </a>
+                <a href="applications.html">
+                    My Applications
+                    <span class="nav-badge" id="navApplicationsBadge">0</span>
+                </a>
+            </nav>
         </div>
-        <nav class="footer-nav" aria-label="Footer navigation">
-            <a href="index.html">Home</a>
-            <a href="jobs.html">Find Jobs</a>
-            <a href="jobs.html?saved=1">Saved Jobs</a>
-        </nav>
-    </div>
-    <div class="footer-bottom">
-        © 2026 JobPilot. All rights reserved.
-    </div>
-</footer>
+    </header>
 
-<script src="js/jobs.js"></script>
-<script src="js/app.js"></script>
+    <main>
+        <!-- ================= JOB SEARCH HEADER ================= -->
+        <section class="jobs-header">
+            <div class="section-container">
+                <div class="jobs-header-text">
+                    <h1>Find Jobs</h1>
+                    <p>Search and filter open positions by category, location, salary, and work mode.</p>
+                </div>
+
+                <form class="jobs-search" id="jobSearch">
+                    <input type="text" id="keyword" aria-label="Job title or keyword"
+                        placeholder="Job title or keyword">
+                    <input type="text" id="skillCompany" aria-label="Skills or company" placeholder="Skills or company">
+                    <input type="text" id="location" aria-label="City or Remote" placeholder="City or Remote">
+                    <button type="submit" class="search-btn">Search</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================= MAIN JOB AREA ================= -->
+        <div class="jobs-page">
+            <div class="jobs-layout">
+                <!-- FILTER SIDEBAR (25%) -->
+                <aside class="filter-sidebar">
+                    <div class="filter-header">
+                        <h3>Filters</h3>
+                        <button id="clearFilters" type="button">Reset All</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="categoryFilter">Job Category</label>
+                        <select id="categoryFilter" aria-label="Job Category">
+                            <option value="">All Categories</option>
+                            <option value="Software Development">Software Development</option>
+                            <option value="Data & Analytics">Data &amp; Analytics</option>
+                            <option value="Design">Design</option>
+                            <option value="Support">Support</option>
+                            <option value="Marketing">Marketing</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="locationFilter">Location</label>
+                        <select id="locationFilter" aria-label="Location">
+                            <option value="">All Locations</option>
+                            <option value="Bengaluru">Bengaluru</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Kolkata">Kolkata</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Pune">Pune</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="salaryFilter">Salary Range (Annual)</label>
+                        <select id="salaryFilter" aria-label="Salary Range">
+                            <option value="">Any Salary</option>
+                            <option value="0-300000">Up to ₹3,00,000</option>
+                            <option value="300000-600000">₹3,00,000 – ₹6,00,000</option>
+                            <option value="600000+">₹6,00,000+</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="experienceFilter">Experience Level</label>
+                        <select id="experienceFilter" aria-label="Experience Level">
+                            <option value="">Any Experience</option>
+                            <option value="Fresher">Fresher</option>
+                            <option value="0-2 years">0-2 years</option>
+                            <option value="2-4 years">2-4 years</option>
+                            <option value="4+ years">4+ years</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <span class="filter-label">Job Type</span>
+                        <label class="checkbox">
+                            <input type="checkbox" value="Full-time" class="job-type-filter">
+                            <span>Full-time</span>
+                        </label>
+                        <label class="checkbox">
+                            <input type="checkbox" value="Part-time" class="job-type-filter">
+                            <span>Part-time</span>
+                        </label>
+                        <label class="checkbox">
+                            <input type="checkbox" value="Internship" class="job-type-filter">
+                            <span>Internship</span>
+                        </label>
+                        <label class="checkbox">
+                            <input type="checkbox" value="Contract" class="job-type-filter">
+                            <span>Contract</span>
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <span class="filter-label">Work Mode</span>
+                        <label class="checkbox">
+                            <input type="checkbox" value="Remote" class="location-filter">
+                            <span>Remote</span>
+                        </label>
+                        <label class="checkbox">
+                            <input type="checkbox" value="Hybrid" class="location-filter">
+                            <span>Hybrid</span>
+                        </label>
+                        <label class="checkbox">
+                            <input type="checkbox" value="On-site" class="location-filter">
+                            <span>On-site</span>
+                        </label>
+                    </div>
+                </aside>
+
+                <!-- JOB RESULTS (75%) -->
+                <section class="results-section">
+                    <div class="results-header">
+                        <div>
+                            <h2>Open Positions</h2>
+                            <p><span id="resultCount">0 jobs</span> matching your criteria</p>
+                        </div>
+                        <div class="sort-wrap">
+                            <label for="sortJobs">Sort by:</label>
+                            <select id="sortJobs" aria-label="Sort jobs">
+                                <option value="latest">Latest Jobs</option>
+                                <option value="salary">Highest Salary</option>
+                                <option value="relevance">Relevance</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="jobContainer" class="jobs-results-grid">
+                        <!-- Jobs rendered dynamically by jQuery -->
+                    </div>
+
+                    <div id="noJobs" role="status" class="no-jobs" hidden>
+                        <h3>No jobs found</h3>
+                        <p>Try adjusting your search keywords or resetting the filters to view more listings.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= JOB DETAILS MODAL ================= -->
+    <div class="modal-overlay" id="jobDetailsModal" role="dialog" aria-modal="true" aria-labelledby="modalJobTitle"
+        hidden>
+        <div class="modal-box modal-lg">
+            <div class="modal-header">
+                <div>
+                    <h2 id="modalJobTitle">Job Title</h2>
+                    <p id="modalJobCompany" class="modal-subtitle"></p>
+                </div>
+                <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalJobBody"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" id="modalSaveBtn">Save Job</button>
+                <button type="button" class="btn-primary" id="modalApplyBtn">Apply Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= APPLICATION MODAL ================= -->
+    <div class="modal-overlay" id="applyModal" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle" hidden>
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <h2 id="applyModalTitle">Apply for Position</h2>
+                    <p id="applyModalSubtitle" class="modal-subtitle"></p>
+                </div>
+                <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+            </div>
+            <form id="applyForm">
+                <div class="modal-body">
+                    <input type="hidden" id="applyJobId">
+                    <div class="form-group">
+                        <label for="applicantName">Full Name</label>
+                        <input type="text" id="applicantName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="applicantEmail">Email Address</label>
+                        <input type="email" id="applicantEmail" required placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="applicantNote">Short Note / Portfolio Link (Optional)</label>
+                        <textarea id="applicantNote" rows="3"
+                            placeholder="Briefly mention your relevant skills or portfolio URL"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
+                    <button type="submit" class="btn-primary">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+        <!-- ================= APPLICATION SUCCESS ================= -->
+        <div class="modal-overlay" id="applicationSuccessModal" role="dialog" aria-modal="true" aria-labelledby="applicationSuccessTitle" hidden>
+            <div class="modal-box success-modal">
+                <button type="button" class="modal-close success-close" data-close-modal aria-label="Close modal">&times;</button>
+                <div class="success-check" aria-hidden="true">&#10003;</div>
+                <h2 id="applicationSuccessTitle">Application Submitted Successfully!</h2>
+                <p class="success-intro">Your application has been recorded.</p>
+                <dl class="application-summary">
+                    <div><dt>Job title</dt><dd id="successJobTitle"></dd></div>
+                    <div><dt>Company</dt><dd id="successCompany"></dd></div>
+                    <div><dt>Application ID</dt><dd id="successApplicationId"></dd></div>
+                    <div><dt>Application date</dt><dd id="successApplicationDate"></dd></div>
+                </dl>
+                <div class="success-actions">
+                    <a class="btn-primary" href="applications.html">Track Your Application</a>
+                    <a class="btn-secondary" href="jobs.html">Continue Browsing Jobs</a>
+                </div>
+            </div>
+        </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">J</span>
+                        <span>JobPilot</span>
+                    </a>
+                    <p>Connecting talent with practical career opportunities across India.</p>
+                </div>
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="index.html">Home</a>
+                    <a href="jobs.html">Find Jobs</a>
+                    <a href="jobs.html?saved=1">Saved Jobs</a>
+                    <a href="applications.html">My Applications</a>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 JobPilot. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/jobs.js"></script>
+    <script src="js/app.js"></script>
 </body>
+
 </html>

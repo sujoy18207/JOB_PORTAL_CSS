@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications - JobPilot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">J</span>
+                <span>JobPilot</span>
+            </a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="jobs.html">Find Jobs</a>
+                <a href="jobs.html?saved=1">
+                    Saved Jobs
+                    <span class="nav-badge" id="navSavedBadge">0</span>
+                </a>
+                <a href="applications.html" class="active" aria-current="page">
+                    My Applications
+                    <span class="nav-badge" id="navApplicationsBadge">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="applications-page">
+        <div class="section-container">
+            <div class="applications-heading">
+                <div>
+                    <h1>My Applications</h1>
+                    <p>Keep track of the roles you have applied for.</p>
+                </div>
+                <span class="application-count" id="applicationCount" aria-live="polite">0 applications</span>
+            </div>
+            <div id="applicationsList" class="applications-list" aria-live="polite"></div>
+            <div id="applicationsEmpty" class="empty-state" hidden>
+                <h2>No applications yet</h2>
+                <p>When you apply for a job, its status and progress will appear here.</p>
+                <a href="jobs.html" class="btn-primary">Browse Jobs</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">J</span>
+                        <span>JobPilot</span>
+                    </a>
+                    <p>Connecting talent with practical career opportunities across India.</p>
+                </div>
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="index.html">Home</a>
+                    <a href="jobs.html">Find Jobs</a>
+                    <a href="jobs.html?saved=1">Saved Jobs</a>
+                    <a href="applications.html">My Applications</a>
+                </nav>
+            </div>
+            <div class="footer-bottom">&copy; 2026 JobPilot. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/jobs.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

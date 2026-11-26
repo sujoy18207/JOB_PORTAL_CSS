@@ -1,20 +1,42 @@
 /* ==========================================================================
-   JobPilot - Responsive Stylesheet
+   JobPilot - Responsive Media Queries
    ========================================================================== */
 
-@media (max-width: 992px) {
-    .jobs-layout {
-        grid-template-columns: 240px 1fr;
-        gap: 24px;
+@media (max-width: 1024px) {
+    .nav-container,
+    .hero-container,
+    .benefits-container,
+    .section-container,
+    .jobs-page,
+    .footer-container {
+        width: 92%;
     }
 
-    .trust-container {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
+    .main-search {
+        grid-template-columns: 1fr 1fr;
     }
 
-    .detail-highlights {
+    .search-btn {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    /* 2 cards per row on tablet */
+    .job-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .jobs-layout {
+        grid-template-columns: 30% 1fr;
+        gap: 16px;
+    }
+
+    .jobs-results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
@@ -26,110 +48,104 @@
 
     .nav-container {
         flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 6px 16px;
-    }
-
-    .nav-cta {
-        display: none;
-    }
-
-    .nav-links {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        margin-top: 4px;
-    }
-
-    .hero {
-        padding: 50px 16px 60px;
-    }
-
-    .hero h1 {
-        font-size: 38px;
-        letter-spacing: -1px;
-    }
-
-    .hero-description {
-        font-size: 16px;
-    }
-
-    .main-search {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 12px;
         gap: 10px;
     }
 
-    .search-divider {
-        display: none;
-    }
-
-    .search-field {
-        padding: 10px 12px;
-        background: var(--surface-alt);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
-    }
-
-    .main-search select {
-        padding: 12px 14px;
-        background: var(--surface-alt);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
+    .nav-links {
         width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px;
     }
 
-    .search-btn {
-        width: 100%;
-        justify-content: center;
-        padding: 14px;
+    .nav-links a {
+        font-size: 14px;
+        padding: 6px 8px;
     }
 
-    .trust-container {
+    .hero {
+        min-height: auto;
+        padding: 24px 0;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .main-search {
         grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 32px 20px;
+    }
+
+    .benefits-container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* 1 card per row on mobile */
+    .job-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .jobs-search {
+        grid-template-columns: 1fr;
     }
 
     .jobs-layout {
         grid-template-columns: 1fr;
     }
 
-    .filter-sidebar {
-        position: static;
-        margin-bottom: 24px;
+    .results-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
     }
 
-    .job-grid {
+    .detail-highlights {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .modal-meta-grid {
         grid-template-columns: 1fr;
     }
 
-    .jobs-search {
-        flex-direction: column;
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .cta-container {
-        padding: 36px 24px;
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-container,
+    .hero-container,
+    .benefits-container,
+    .section-container,
+    .jobs-page,
+    .footer-container,
+    .details-page {
+        width: 94%;
     }
 
-    .cta-container h2 {
+    .nav-links a {
+        font-size: 12px;
+        padding: 6px 5px;
+    }
+
+    .nav-links {
+        gap: 2px;
+    }
+
+    .hero h1 {
         font-size: 28px;
     }
 
-    .job-details-container {
-        padding: 24px 18px;
-    }
-
-    .job-detail-header {
+    .section-header {
         flex-direction: column;
         align-items: flex-start;
-        gap: 14px;
-    }
-
-    .job-detail-header h1 {
-        font-size: 26px;
+        gap: 8px;
     }
 
     .detail-highlights {
@@ -140,45 +156,40 @@
         flex-direction: column;
     }
 
-    .apply-button, .save-button {
-        width: 100%;
-        text-align: center;
-    }
-
     .footer-top {
         flex-direction: column;
         align-items: flex-start;
-        gap: 24px;
     }
 
-    .footer-nav {
-        flex-wrap: wrap;
-        gap: 16px 20px;
-    }
-}
-
-@media (max-width: 480px) {
-    .hero h1 {
-        font-size: 30px;
+    .application-card,
+    .success-modal {
+        padding: 18px;
     }
 
-    .section-header {
+    .application-timeline {
+        grid-template-columns: repeat(4, 88px);
+        overflow-x: auto;
+        padding-bottom: 6px;
+    }
+
+    .application-actions,
+    .success-actions {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
     }
 
-    .popular-searches {
-        justify-content: flex-start;
-    }
-
-    .results-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .results-header select {
+    .application-actions .btn-primary,
+    .application-actions .btn-secondary,
+    .success-actions .btn-primary,
+    .success-actions .btn-secondary {
         width: 100%;
+    }
+
+    .application-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .applications-heading {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
