@@ -261,7 +261,7 @@ $(document).ready(function () {
         }).get();
 
         const results = jobs.filter(function (job) {
-            const keywordHaystack = [job.title, job.category, job.description, ...job.skills].join(" ").toLowerCase();
+            const keywordHaystack = [job.title, job.company, job.category, job.type, job.description, ...job.skills].join(" ").toLowerCase();
             const skillCompanyHaystack = [job.company, ...job.skills].join(" ").toLowerCase();
             const locationHaystack = (job.city + " " + job.workplace).toLowerCase();
 
@@ -556,8 +556,8 @@ $(document).ready(function () {
             renderJobs();
         });
 
-        $("#keyword, #skillCompany, #location").on("input", renderJobs);
-        $(".filter-sidebar").on("change", "input, select", renderJobs);
+        $("#keyword, #skillCompany, #location").on("input change", renderJobs);
+        $("#categoryFilter, #locationFilter, #salaryFilter, #experienceFilter, .job-type-filter, .location-filter").on("change", renderJobs);
         $("#sortJobs").on("change", renderJobs);
 
         $("#clearFilters").on("click", function () {
